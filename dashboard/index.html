@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Dashboard — Jarvis</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+a{color:#fff}
+header{position:sticky;top:0;background:rgba(0,0,0,.9);border-bottom:1px solid #2f3336;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:10;backdrop-filter:blur(8px)}
+header b{font-size:20px;letter-spacing:.5px}
+.live{border:1px solid #2f3336;border-radius:999px;padding:4px 12px;font-size:13px;color:#e7e9ea}
+.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-left:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+nav{position:sticky;top:57px;background:#000;border-bottom:1px solid #2f3336;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;z-index:9;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;border:1px solid #2f3336;border-radius:999px;padding:6px 14px;font-size:14px;color:#e7e9ea}
+nav a:hover{background:#fff;color:#000}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.hero{border:1px solid #2f3336;border-radius:20px;padding:28px 20px;text-align:center;position:relative;overflow:hidden}
+.core{width:170px;height:170px;margin:6px auto 14px;position:relative}
+.core .ring{position:absolute;inset:0;border:2px solid #fff;border-radius:50%;opacity:.9;animation:spin 14s linear infinite;border-top-color:transparent;border-bottom-color:transparent}
+.core .ring2{inset:18px;border-width:1px;animation-direction:reverse;animation-duration:9s;opacity:.55}
+.core .ring3{inset:38px;border-width:3px;animation-duration:20s;opacity:.8}
+.core .center{position:absolute;inset:62px;background:#fff;border-radius:50%;box-shadow:0 0 45px #fff,0 0 110px rgba(255,255,255,.55);animation:pulse 2.4s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:30px;letter-spacing:4px}
+.hero p{color:#71767b;margin-top:6px}
+.count{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.count div{border:1px solid #2f3336;border-radius:14px;min-width:78px;padding:12px 8px}
+.count b{font-size:28px;display:block}
+.count span{color:#71767b;font-size:13px}
+section{border:1px solid #2f3336;border-radius:20px;padding:22px;margin-top:18px}
+section h2{font-size:21px;margin-bottom:6px}
+section .sub{color:#71767b;font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{border:1px solid #2f3336;border-radius:16px;padding:16px}
+.card b{display:block;margin-bottom:5px}
+.card p{color:#a8adb3;font-size:14px;line-height:1.6}
+.tag{display:inline-block;border:1px solid #2f3336;border-radius:999px;padding:2px 10px;font-size:12px;color:#e7e9ea;margin-top:10px}
+#brain{width:100%;height:340px;display:block}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #1d1f23;flex-wrap:wrap}
+.row:last-child{border-bottom:none}
+.row span{color:#71767b;font-size:14px}
+footer{text-align:center;color:#71767b;padding:28px;font-size:13px}
+</style>
+</head>
+<body>
+<header><b>🦇 Company Dashboard</b><span class="live"><i></i>LIVE</span></header>
+<nav>
+<a href="#brain-sec">AI Brain</a><a href="#team">الفريق</a><a href="#exams">الامتحانات</a>
+<a href="#research">البحث</a><a href="#goals">الأهداف</a><a href="#products">المنتجات</a>
+</nav>
+<main>
+<div class="hero">
+<div class="core"><div class="ring"></div><div class="ring ring2"></div><div class="ring ring3"></div><div class="center"></div></div>
+<h1>J.A.R.V.I.S.</h1>
+<p>مدير الشركة — الفريق بيبحث وبيشتغل على مدار الساعة</p>
+<div class="count">
+<div><b id="d">–</b><span>يوم</span></div>
+<div><b id="h">–</b><span>ساعة</span></div>
+<div><b id="m">–</b><span>دقيقة</span></div>
+<div><b id="s">–</b><span>ثانية</span></div>
+</div>
+<p style="margin-top:14px">لأقرب امتحان: English &amp; Latin — 29 ديسمبر، 10 صباحًا</p>
+</div>
+
+<section id="brain-sec">
+<h2>🧠 AI Brain</h2>
+<p class="sub">عقل الفريق — جزيئات بتتحول بين أشكال: مخ، مجرة، DNA، كرة، ثقب أسود. دوس على الشاشة لتغيير الشكل.</p>
+<canvas id="brain"></canvas>
+</section>
+
+<section id="team">
+<h2>🤖 الفريق</h2>
+<p class="sub">تسعة أعضاء، كل واحد ليه دور واضح.</p>
+<div class="grid">
+<div class="card"><b>Jarvis</b><p>المدير والمنفذ الرئيسي والمراجع.</p><span class="tag">قيادة</span></div>
+<div class="card"><b>Gemini</b><p>رأي تاني وبحث ومراجعة.</p><span class="tag">بحث</span></div>
+<div class="card"><b>Groq</b><p>احتياطي سريع للمهام الخفيفة.</p><span class="tag">سرعة</span></div>
+<div class="card"><b>NVIDIA NIM</b><p>نماذج للتجربة والنماذج الأولية.</p><span class="tag">تجارب</span></div>
+<div class="card"><b>OpenRouter</b><p>نماذج مجانية متنوعة.</p><span class="tag">نماذج</span></div>
+<div class="card"><b>Cloudflare AI</b><p>مهام غير نصية.</p><span class="tag">وسائط</span></div>
+<div class="card"><b>Z.AI</b><p>عضو إضافي للمهام العامة.</p><span class="tag">دعم</span></div>
+<div class="card"><b>Instinct</b><p>تتبع المذاكرة وخطة الامتحانات والتذكيرات اليومية.</p><span class="tag">مذاكرة</span></div>
+<div class="card"><b>OpenCode</b><p>البرمجة على الجهاز.</p><span class="tag">كود</span></div>
+</div>
+</section>
+
+<section id="exams">
+<h2>📚 الامتحانات</h2>
+<p class="sub">كلها 10 صباحًا – 12 ظهرًا.</p>
+<div class="row"><b>English &amp; Latin</b><span>29 ديسمبر 2026</span></div>
+<div class="row"><b>Environmental Culture</b><span>31 ديسمبر 2026</span></div>
+<div class="row"><b>General Physics (1)</b><span>3 يناير 2027</span></div>
+<div class="row"><b>Introduction to Computing</b><span>5 يناير 2027</span></div>
+<div class="row"><b>Organic &amp; Physical Chemistry</b><span>10 يناير 2027</span></div>
+<div class="row"><b>Calculus &amp; Geometry</b><span>14 يناير 2027</span></div>
+<div class="row"><b>Fundamentals of Pure &amp; Applied Mathematics</b><span>17 يناير 2027</span></div>
+</section>
+
+<section id="research">
+<h2>🔎 البحث اليومي</h2>
+<p class="sub">جولات بحث كل ساعة، والنتائج بتتفلتر وتتحط في أقسامها. دي عينة عامة من التصنيفات.</p>
+<div class="grid">
+<div class="card"><b>Internships</b><p>تدريبات مناسبة لطالب CS في سنته الأولى، من غير شهادات لغة غالية.</p><span class="tag">كل ساعة</span></div>
+<div class="card"><b>Scholarships</b><p>منح ممولة بالكامل بشروط حقيقية يقدر يحققها.</p><span class="tag">كل ساعة</span></div>
+<div class="card"><b>Free Courses</b><p>كورسات من أماكن قوية بشهادات معتمدة ومجانية بالكامل.</p><span class="tag">كل ساعة</span></div>
+<div class="card"><b>GitHub Tools</b><p>أدوات مفيدة فعلًا، مع النجوم والحجم والأمان قبل أي تثبيت.</p><span class="tag">كل ساعة</span></div>
+<div class="card"><b>Hackathons</b><p>مسابقات أونلاين للمبتدئين بجوائز حقيقية.</p><span class="tag">كل ساعة</span></div>
+<div class="card"><b>Jobs &amp; Money</b><p>شغل ريموت وطرق دخل واقعية من مصر.</p><span class="tag">كل ساعة</span></div>
+</div>
+</section>
+
+<section id="goals">
+<h2>🎯 الأهداف</h2>
+<p class="sub">أهداف عامة من غير أرقام خاصة.</p>
+<div class="row"><b>أول عميل بيدفع</b><span>الهدف الأقرب بعد الامتحانات</span></div>
+<div class="row"><b>دخل ريموت ثابت</b><span>أرضية دولارية مستقرة</span></div>
+<div class="row"><b>مهارة أمن سيبراني قوية</b><span>CCNA + مشاريع عملية</span></div>
+<div class="row"><b>سجل عام على GitHub</b><span>مشاريع منشورة بوصف صادق</span></div>
+</section>
+
+<section id="products">
+<h2>🚀 المنتجات المنشورة</h2>
+<p class="sub">تطبيقات حقيقية شغالة على الإنترنت.</p>
+<div class="grid">
+<div class="card"><b>وصّلها Wasselha</b><p>تحويل طلبات الكاش عند الاستلام الفوضوية لطلبات مؤكدة قابلة للتوصيل لبائعي إنستجرام وتيك توك.</p><span class="tag">منشور</span></div>
+<div class="card"><b>VigilBreak</b><p>فحص وكلاء ذكاء اصطناعي ضد هجمات الحقن والتلاعب، بمكتبة 144 هجومًا بأربع لغات.</p><span class="tag">منشور</span></div>
+<div class="card"><b>AI Brain</b><p>تصور تفاعلي لعقل الفريق.</p><span class="tag">منشور</span></div>
+<div class="card"><b>Study Timer</b><p>مؤقت مذاكرة للمواد الخمسة.</p><span class="tag">منشور</span></div>
+</div>
+</section>
+</main>
+<footer>Company Dashboard — نسخة عامة ثابتة. البيانات الخاصة والتحديث اليومي في النسخة الأصلية داخل Muse.</footer>
+<script>
+// Exam countdown
+var target=new Date('2026-12-29T10:00:00+02:00').getTime();
+function tick(){var diff=Math.max(0,target-Date.now());
+document.getElementById('d').textContent=Math.floor(diff/864e5);
+document.getElementById('h').textContent=Math.floor(diff/36e5)%24;
+document.getElementById('m').textContent=Math.floor(diff/6e4)%60;
+document.getElementById('s').textContent=Math.floor(diff/1e3)%60;}
+tick();setInterval(tick,1000);
+// AI Brain particles morphing between shapes
+var cv=document.getElementById('brain'),ctx=cv.getContext('2d'),N=900,shape=0,pts=[];
+function resize(){cv.width=cv.offsetWidth*devicePixelRatio;cv.height=340*devicePixelRatio;}
+resize();addEventListener('resize',resize);
+function targets(s){var a=[],cx=cv.width/2,cy=cv.height/2,R=Math.min(cv.width,cv.height)*.38;
+for(var i=0;i<N;i++){var t=i/N,x,y;
+if(s===0){var th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1),r=R*(.75+.25*Math.random());
+x=cx+r*Math.sin(ph)*Math.cos(th)*1.25;y=cy+r*Math.cos(ph)*.8;}
+else if(s===1){var th=t*12.56,r=R*t;x=cx+r*Math.cos(th);y=cy+r*Math.sin(th)*.45;}
+else if(s===2){var th=t*25;x=cx+Math.sin(th)*R*.45;y=cy+(t-.5)*R*2;}
+else if(s===3){var th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1);
+x=cx+R*Math.sin(ph)*Math.cos(th);y=cy+R*Math.cos(ph);}
+else{var th=Math.random()*6.283,r=R*(.35+.65*Math.pow(Math.random(),.6));
+x=cx+r*Math.cos(th);y=cy+r*Math.sin(th)*.32;}
+a.push([x,y]);}return a;}
+var tg=targets(0);
+for(var i=0;i<N;i++)pts.push([Math.random()*cv.width,Math.random()*cv.height]);
+cv.addEventListener('click',function(){shape=(shape+1)%5;tg=targets(shape);});
+setInterval(function(){shape=(shape+1)%5;tg=targets(shape);},6000);
+(function draw(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='#fff';
+for(var i=0;i<N;i++){pts[i][0]+=(tg[i][0]-pts[i][0])*.045;pts[i][1]+=(tg[i][1]-pts[i][1])*.045;
+ctx.globalAlpha=.35+.65*Math.abs(Math.sin(i+Date.now()/900));
+ctx.beginPath();ctx.arc(pts[i][0],pts[i][1],1.4*devicePixelRatio,0,6.283);ctx.fill();}
+ctx.globalAlpha=1;requestAnimationFrame(draw);})();
+</script>
+</body>
+</html>
